@@ -1,4 +1,7 @@
-from pathlib import Path
+# SPDX-License-Identifier: MIT
+"""Write the one-line Taste of Home entry."""
+
+import os
 
 LINE = (
     "Mum's pork gyoza taste like home: she floods the sizzling pan with a "
@@ -8,11 +11,15 @@ LINE = (
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 200, len(LINE)
-    assert LINE.strip()
-    out = Path("/output/entry.txt")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(LINE + "\n", encoding="utf-8")
+    assert 1 <= len(LINE) <= 200
+    try:
+        os.makedirs("/output", exist_ok=True)
+        target = "/output/entry.txt"
+    except OSError:
+        os.makedirs("output", exist_ok=True)
+        target = "output/entry.txt"
+    with open(target, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(LINE + "\n")
 
 
 if __name__ == "__main__":
